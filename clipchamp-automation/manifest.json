@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Clipchamp Automation",
+  "version": "1.0.0",
+  "description": "Valida imagens em Minha mídia e monta a sequência visual no Clipchamp a partir de um arquivo sync.",
+  "permissions": [
+    "debugger",
+    "scripting",
+    "sidePanel",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://app.clipchamp.com/*"
+  ],
+  "action": {
+    "default_title": "Clipchamp Automation"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.clipchamp.com/*"
+      ],
+      "js": [
+        "shared.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

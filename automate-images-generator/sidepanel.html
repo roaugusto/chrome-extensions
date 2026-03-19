@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image Prompt Queue</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <h1>Fila de imagens</h1>
+        <p class="subtitle">
+          Importe um `.txt`, acompanhe o proximo item pendente e automatize o envio no ChatGPT.
+        </p>
+      </header>
+
+      <section class="panel controls-panel">
+        <div class="toolbar">
+          <label id="filePicker" class="file-picker" for="fileInput">
+            <span>Importar `.txt`</span>
+            <input id="fileInput" type="file" accept=".txt,text/plain">
+          </label>
+
+          <button id="clearButton" class="secondary" type="button">
+            Limpar lista
+          </button>
+        </div>
+
+        <div class="automation-panel" aria-label="Controles da automacao">
+          <div class="automation-head">
+            <div class="automation-copy">
+              <h2 class="automation-title">Automacao</h2>
+              <p id="automationSummary" class="automation-summary">
+                Nenhuma automacao em andamento.
+              </p>
+            </div>
+
+            <span id="automationBadge" class="automation-badge idle">
+              Parada
+            </span>
+          </div>
+
+          <div class="automation-actions">
+            <button id="runCurrentButton" class="primary-action" type="button">
+              Automatizar item atual
+            </button>
+            <button id="runQueueButton" class="primary-soft-action" type="button">
+              Automatizar fila
+            </button>
+            <button id="pauseAutomationButton" class="secondary" type="button">
+              Pausar
+            </button>
+            <button id="resumeAutomationButton" class="secondary" type="button">
+              Retomar
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid" aria-label="Resumo da fila">
+          <article class="stat-card">
+            <span class="stat-label">Total</span>
+            <strong id="totalCount" class="stat-value">0</strong>
+          </article>
+          <article class="stat-card stat-pending">
+            <span class="stat-label">Pendentes</span>
+            <strong id="pendingCount" class="stat-value">0</strong>
+          </article>
+          <article class="stat-card stat-ok">
+            <span class="stat-label">OK</span>
+            <strong id="okCount" class="stat-value">0</strong>
+          </article>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Listas de imagens">
+          <button id="tabPending" class="tab-button active" type="button" data-tab="pending">
+            Pendentes
+            <span id="pendingTabCount" class="tab-count">0</span>
+          </button>
+          <button id="tabOk" class="tab-button" type="button" data-tab="ok">
+            OK
+            <span id="okTabCount" class="tab-count">0</span>
+          </button>
+        </div>
+
+        <p id="statusMessage" class="status" role="status" aria-live="polite">
+          Nenhum arquivo importado.
+        </p>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <div class="list-heading">
+            <h2 id="listTitle">Proximo pendente</h2>
+            <span id="promptCount" class="count">0 itens</span>
+          </div>
+
+          <div class="nav-controls" aria-label="Navegacao entre itens">
+            <button id="prevItemButton" class="nav-button" type="button">
+              Anterior
+            </button>
+            <span id="itemPosition" class="item-position">0/0</span>
+            <button id="nextItemButton" class="nav-button" type="button">
+              Próximo
+            </button>
+          </div>
+        </div>
+
+        <ul id="promptList" class="prompt-list" aria-label="Lista de imagens"></ul>
+      </section>
+
+      <section class="panel debug-panel" aria-label="Console da automacao">
+        <div class="debug-head">
+          <div>
+            <h2 class="debug-title">Console</h2>
+            <p class="debug-subtitle">Eventos recentes da automacao e do download.</p>
+          </div>
+
+          <button id="clearLogsButton" class="secondary" type="button">
+            Limpar log
+          </button>
+        </div>
+
+        <textarea
+          id="debugLogText"
+          class="debug-log-text"
+          aria-live="polite"
+          readonly
+          spellcheck="false"
+        ></textarea>
+      </section>
+
+      <footer class="footer">
+        O fluxo cobre prompts de texto; uploads e edicoes de imagem continuam fora da automacao.
+      </footer>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

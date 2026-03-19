@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clipchamp Automation</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">Clipchamp</p>
+        <h1>Montagem por sync</h1>
+        <p class="subtitle">
+          Carregue o arquivo sync, valide `Minha mídia` e reconstrua a faixa visual superior com as durações do roteiro.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="toolbar">
+          <label id="filePicker" class="file-picker" for="fileInput">
+            <span>Selecionar sync</span>
+            <input id="fileInput" type="file" accept=".txt,text/plain">
+          </label>
+
+          <button id="clearSyncButton" class="secondary-button" type="button">
+            Limpar sync
+          </button>
+          <button id="validateButton" class="secondary-button" type="button">
+            Validar
+          </button>
+          <button id="revalidateButton" class="secondary-button" type="button">
+            Revalidar
+          </button>
+          <button id="runButton" class="primary-button" type="button">
+            Executar
+          </button>
+          <button id="runDurationOnlyButton" class="secondary-button" type="button">
+            Só fase 2
+          </button>
+          <button id="stopButton" class="danger-button" type="button">
+            Interromper
+          </button>
+        </div>
+
+        <div class="status-row">
+          <span id="automationBadge" class="status-badge idle">Parado</span>
+          <p id="statusMessage" class="status-message">Nenhum sync carregado.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-label">Itens</span>
+            <strong id="totalCount" class="stat-value">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Duração</span>
+            <strong id="durationCount" class="stat-value">00:00</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Matches</span>
+            <strong id="matchedCount" class="stat-value">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Pendências</span>
+            <strong id="issueCount" class="stat-value">0</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel meta-grid">
+        <article class="meta-card">
+          <h2>Sync</h2>
+          <p id="syncMeta" class="meta-text">Nenhum arquivo selecionado.</p>
+        </article>
+
+        <article class="meta-card">
+          <h2>Validação</h2>
+          <p id="validationMeta" class="meta-text">Ainda não executada.</p>
+        </article>
+
+        <article class="meta-card">
+          <h2>Execução</h2>
+          <p id="automationSummary" class="meta-text">Nenhuma automação em andamento.</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Console</h2>
+          <button id="clearLogsButton" class="ghost-button" type="button">
+            Limpar
+          </button>
+        </div>
+
+        <textarea
+          id="logOutput"
+          class="log-output"
+          readonly
+          spellcheck="false"
+        ></textarea>
+      </section>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
